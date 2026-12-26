@@ -1,0 +1,15 @@
+{
+  "toolchain": "Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+  "command": "lean -DwarningAsError=true Kant.lean",
+  "working_directory": "formal",
+  "source": "formal/Kant.lean",
+  "sha256": "2365531a16d9a25b359d52c4b48a9831efde560755de7a0f3a77189b55c76629",
+  "named_theorems": 59,
+  "dependencies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "warnings": 0,
+  "exit_code": 0
+}

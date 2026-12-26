@@ -1,0 +1,36 @@
+{
+  "scope": "Exact finite enumerations. No empirical frequencies.",
+  "positive_mass_total_range": [
+    4,
+    20
+  ],
+  "mass_tables": 4845,
+  "ordered_loss_pairs_per_table": 36,
+  "loss_trials": 174420,
+  "nonnegative_value_violations": 0,
+  "zero_criterion_violations": 0,
+  "dependent_zero_equal_error_tables": 2780,
+  "lowest_total_dependent_example": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "smallest_example_with_strict_prediction_of_one_both_rows_and_positive_gain_at_costs_5_2": [
+    1,
+    2,
+    1,
+    3
+  ],
+  "indicator_subsets": {
+    "empty": false,
+    "S": false,
+    "L": true,
+    "X": false,
+    "SL": true,
+    "SX": true,
+    "LX": true,
+    "SLX": true
+  },
+  "opposite_strict_sign_pairs_at_integer_percentages": 2400
+}

@@ -1,0 +1,5 @@
+independent_I,sex_condition_X,passes_I_alone,passes_both
+0,0,0,0
+0,1,0,0
+1,0,1,0
+1,1,1,1

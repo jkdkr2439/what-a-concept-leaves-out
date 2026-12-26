@@ -1,0 +1,60 @@
+theorem,line,axiom_dependencies
+Perspective.unique_at,18,
+Perspective.factorization,34,Classical.choice
+Perspective.separation,54,propext Classical.choice Quot.sound
+Perspective.sufficient_superset,70,
+Perspective.delete_criterion,77,propext Classical.choice Quot.sound
+Perspective.deterministic_reuse,85,
+Perspective.best_attained,101,propext Classical.choice Quot.sound
+Perspective.best_le,112,propext Classical.choice Quot.sound
+Perspective.total_le,129,propext Classical.choice Quot.sound
+Perspective.total_eq_iff,139,propext Classical.choice Quot.sound
+Perspective.informed_le_action,167,propext Classical.choice Quot.sound
+Perspective.value_nonnegative,172,propext Classical.choice Quot.sound
+Perspective.value_zero_iff,181,propext Classical.choice Quot.sound
+Perspective.total_plus,209,propext Classical.choice Quot.sound
+Perspective.all_zero,218,propext Classical.choice Quot.sound
+Perspective.swap_totals,228,propext Classical.choice Quot.sound
+Perspective.single_hit,238,propext Classical.choice Quot.sound
+Perspective.aggregate,262,propext Classical.choice Quot.sound
+Perspective.finite_risk,274,propext Classical.choice Quot.sound
+Perspective.Classroom.table_one,306,propext Classical.choice Quot.sound
+Perspective.Classroom.joint_value,313,propext Classical.choice Quot.sound
+Perspective.Classroom.recover,317,
+Perspective.Classroom.subsets,331,propext Classical.choice Quot.sound
+Perspective.Classroom.parallel_deletion_fails,365,propext Classical.choice Quot.sound
+Perspective.Classroom.dependent_zero_gain,383,propext Classical.choice Quot.sound
+Perspective.Classroom.loss_switch,389,propext Classical.choice Quot.sound
+Perspective.Gates.recall_counterexample,399,
+Perspective.Gates.recall_repaired,406,
+Perspective.Gates.opportunity_closed,409,
+Perspective.Gates.selective_records,412,propext Classical.choice Quot.sound
+Perspective.Gates.other_gates,420,propext
+Perspective.Gates.memory_split,434,
+Perspective.Gates.archive_split,437,propext
+Perspective.Gates.vector_count,446,propext
+Perspective.Gates.vector_membership,452,propext Classical.choice Quot.sound
+Perspective.Gates.vectors_nodup,461,propext Quot.sound
+Perspective.Gates.filter_partition,476,propext Quot.sound
+Perspective.Gates.one_open,484,propext Classical.choice Quot.sound
+Perspective.Gates.fails_off,497,propext Quot.sound
+Perspective.Gates.fails_on,502,propext Classical.choice Quot.sound
+Perspective.Gates.pair_membership,512,propext Classical.choice Quot.sound
+Perspective.Gates.pair_nodup,516,propext Quot.sound
+Perspective.Gates.rectangular_count,530,propext
+Perspective.Gates.pair_count,538,propext Classical.choice Quot.sound
+Perspective.Gates.table_three,545,propext Classical.choice Quot.sound
+Perspective.Political.motives,557,propext
+Perspective.Political.reward_only,559,propext
+Perspective.Political.disinterest,562,propext
+Perspective.Political.third_motive,564,propext
+Perspective.Political.franchise,566,propext
+Perspective.Political.threshold,570,propext Classical.choice Quot.sound
+Perspective.Political.break_even,575,propext Classical.choice Quot.sound
+Perspective.Political.example_costs,579,propext Classical.choice Quot.sound
+Perspective.Political.zero_cost_fails,582,propext Classical.choice Quot.sound
+Perspective.Checks.two_by_two,590,propext Classical.choice Quot.sound
+Perspective.Checks.mass_seven,598,propext Quot.sound
+Perspective.Checks.third_motive_conservative,610,propext
+Perspective.Checks.constrained_gate,616,propext
+Perspective.Checks.redundant_copies,621,propext Quot.sound

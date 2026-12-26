@@ -1,0 +1,13 @@
+prior,target,signal,base_risk,risk_after,gross_value,net_if_bought_at_0.1
+uniform,S,S,1/2,0,1/2,2/5
+uniform,S,L,1/2,1/2,0,-1/10
+uniform,S,SL,1/2,0,1/2,2/5
+uniform,L,S,1/2,1/2,0,-1/10
+uniform,L,L,1/2,0,1/2,2/5
+uniform,L,SL,1/2,0,1/2,2/5
+linked,S,S,1/2,0,1/2,2/5
+linked,S,L,1/2,0,1/2,2/5
+linked,S,SL,1/2,0,1/2,2/5
+linked,L,S,1/2,0,1/2,2/5
+linked,L,L,1/2,0,1/2,2/5
+linked,L,SL,1/2,0,1/2,2/5

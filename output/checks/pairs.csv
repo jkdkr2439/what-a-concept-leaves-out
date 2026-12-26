@@ -1,0 +1,5 @@
+history_1,history_2,separated_by_S,separated_by_difference,separated_by_L
+00,01,0,1,1
+00,11,1,0,1
+10,01,1,0,1
+10,11,0,1,1

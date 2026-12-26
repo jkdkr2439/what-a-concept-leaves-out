@@ -1,0 +1,23 @@
+{
+  "memory": {
+    "all": 8,
+    "Y0": 7,
+    "Y0_with_target_1": 3,
+    "conflicting_pairs": 12,
+    "inclusion_minimal_extra_sets": [
+      "R"
+    ],
+    "without_target": []
+  },
+  "archive": {
+    "all": 64,
+    "Y0": 63,
+    "Y0_with_target_1": 31,
+    "conflicting_pairs": 992,
+    "inclusion_minimal_extra_sets": [
+      "C"
+    ],
+    "without_target": []
+  },
+  "notice": "Logical states and assigned payoffs only. Counts are not frequencies in any population."
+}

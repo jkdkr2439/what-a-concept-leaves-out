@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.lean text eol=lf
+formal/lean-toolchain text eol=lf
+*.pdf binary
+*.svg text eol=crlf linguist-generated=true
+output/checks/** text eol=crlf linguist-generated=true

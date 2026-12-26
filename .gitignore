@@ -1,0 +1,27 @@
+# Local working files and archive copies
+/tmp/
+/output/*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.local
+*.bak
+*.swp
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+# The Lean dependency report belongs in the paper archive.
+*.log
+!/output/checks/lean.log
