@@ -32,5 +32,9 @@
     "LX": true,
     "SLX": true
   },
+  "deletion_outcomes": {
+    "L": 4,
+    "SX": 2
+  },
   "opposite_strict_sign_pairs_at_integer_percentages": 2400
 }

@@ -13,7 +13,9 @@ p=list(csv.DictReader(read("passages.csv").splitlines()))
 check(len(p)==23 and len({row["AA"] for row in p})==len(p),"passage index")
 urls=set(re.findall(r"\]\((https://[^)]+)\)",m))
 with fitz.open(root/"output/pdf/What-a-Concept-Leaves-Out.pdf") as d:
-    check(len(d)==len(d.get_toc())==18,"page and bookmark count")
+    check(len(d)==len(d.get_toc())==19,"page and bookmark count")
+    check("The changing role of an observation" in d[14].get_text(), "section 15 scope")
+    check("Proposition 4." in d[15].get_text() and "Figure 4." in d[15].get_text(),"first agreement page")
     check(d.metadata["author"]=="Kevin T.N","byline")
     dest={a.get("uri","") for page in d for a in page.get_links()}
     check(dest==urls,"PDF citations vs Markdown")
@@ -40,11 +42,29 @@ audit=json.loads(read("output/checks/lean.json"))
 src=root/audit["source"]
 check(audit["exit_code"]==audit["warnings"]==0 and audit["sha256"]==sha256(src.read_bytes()).hexdigest(),"proof run vs source")
 names=csv_data("theorems")
-check(audit["named_theorems"]==len(names)==59 and all(row["theorem"] in read("output/checks/lean.log") for row in names),"theorem index")
+check(audit["named_theorems"]==len(names)==65 and all(row["theorem"] in read("output/checks/lean.log") for row in names),"theorem index")
 check(set(audit["dependencies"])=={"propext","Quot.sound","Classical.choice"},"dependencies")
 stats=json.loads(read("output/checks/stress.json"))
 check([stats[k] for k in ("mass_tables","loss_trials","dependent_zero_equal_error_tables")]==[4845,174420,2780],"stress counts")
 check(stats["zero_criterion_violations"]==0 and stats["nonnegative_value_violations"]==0,"decision properties")
 check([tuple(row.values()) for row in csv_data("loss_switch")]==[("1","1","2/7","2/7","0"),("5","2","10/7","9/7","1/7")],"loss switch")
-check(len(re.findall(r"\\tag\{[0-9]+\}",m))==14,"equations")
+from itertools import permutations
+from collections import Counter
+paths=csv_data("deletion_traces")
+check(len(paths)==18,"deletion steps")
+ends=Counter()
+for order in permutations("SLX"):
+    records=[r for r in paths if r["order"]=="".join(order)]
+    check(len(records)==3,"deletion order")
+    before="SLX"
+    for step,(j,rec) in enumerate(zip(order,records),1):
+        proposed=before.replace(j,"")
+        keep_drop="L" in proposed or ("S" in proposed and "X" in proposed)
+        after=proposed if keep_drop else before
+        cost=len(after)+2*int("L" in after)
+        check(list(rec.values())[1:]==[str(step),before,j,proposed or "empty",str(int(keep_drop)),after,str(cost)],"deletion replay")
+        before=after
+    ends[before]+=1
+check(dict(ends)==stats["deletion_outcomes"]=={"SX":2,"L":4},"remaining sets")
+check([int(x) for x in re.findall(r"\\tag\{([0-9]+)\}",m)]==list(range(1,16)),"equations")
 print("Models, Lean source hash, counterexamples, page bounds and internal links verified.")

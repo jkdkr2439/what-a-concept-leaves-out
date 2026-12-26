@@ -8,7 +8,7 @@
 
 ### Abstract
 
-Kant treats novels as aids to the study of human beings. He also argues that a particular habit of reading them inevitably weakens memory. The two claims can coexist. The harder question is how an observer could distinguish a reader who failed to attend from one who could no longer remember. This paper reconstructs selected judgments in Kant by tracing what a person encounters, what an observer retains, and what a later reader tries to infer. It asks which differences between possible histories survive that sequence. A finite model separates the truth of a proposition under specified conditions, the evidence available for it, and its value to someone choosing an action. Applications concern memory, racial judgments from records of achievement, revolutionary spectators, citizenship and the burdens of war. Some apparent omissions belong to later readers. Others concern a premise Kant states explicitly but does not establish through the evidence under consideration. Lean proofs and constructed counterexamples also constrain the analysis itself. Individually dispensable observations can be indispensable together. A report can change the odds of an answer while leaving the best decision unchanged.
+Kant treats novels as aids to the study of human beings. He also argues that a particular habit of reading them inevitably weakens memory. The two claims can coexist. The harder question is how an observer could distinguish a reader who failed to attend from one who could no longer remember. I reconstruct selected judgments about memory, racial hierarchy, revolutionary spectators, citizenship and war. I then apply the same inquiry to the reconstruction. Which distinctions did the analyst recognise, which did the source preserve, and which disappeared in the retelling? The answer changes what one should do next. A failed errand may call for new evidence. A mistaken account of eligibility may call for a return to a passage already in hand. I distinguish the truth of a claim, the evidence for it and its value for a particular decision. Lean verifies conditional results about the resulting models, including a way to locate where two histories first become indistinguishable. The analyst must still identify the relevant histories and justify the causal relations used to construct them.
 
 **Keywords**   Kant, philosophical method, concept formation, identification, value of information
 
@@ -26,7 +26,7 @@ I approach a philosophical system in much the same way. Before asking whether I 
 
 A philosopher has a life before he has a doctrine. He inherits some distinctions, devises others and sometimes meets a response he did not expect. A discrepancy can prompt a revision of his concepts. It can also prompt a defence of the old ones. The published argument is one outcome of this process. Its order of exposition gives us no privileged access to the sequence of experiences that produced it.
 
-The following reconstruction separates the formation of a perspective from its transmission. It describes a possibility for inquiry. It supplies no biographical explanation of Kant’s motives.
+The act of constructing a model is itself an event one can investigate. A reader selects a passage, names a feature, treats a condition as fixed and offers a conclusion. Each choice leaves a trace that another reader may be able to examine. I use this approach without inferring Kant’s private motives.
 
 ![Figure 1. A perspective in use. The author can revise an expectation after an encounter. A reader receives a formulation and must decide which conditions to restore for a new purpose.](figures/perspective.svg)
 
@@ -38,7 +38,7 @@ Suppose a third person learns the name by pointing, then repeats a sentence abou
 
 ### 2.2   What belongs to the observer
 
-The teacher noticed hands. The pupils noticed the clock. Both observations can be accurate. Calling a perspective *situated* identifies a dependence on access, attention and purpose. It gives neither observer the power to decide by preference when the bus left. A million readers of the teacher’s account would still have one account of that lesson.
+The teacher noticed hands. The pupils noticed the clock. Both observations can be accurate. An analyst who attributes silence to understanding owes us a reason to dismiss the timetable. Perhaps the analyst lacked the note. Perhaps it lay on the desk and seemed irrelevant. These histories call for different repairs. Neither changes when the bus left.
 
 <!-- page: Evidence and identification -->
 
@@ -62,9 +62,9 @@ This elementary fact is the deterministic counterpart of identification by obser
 
 **A local test.** To challenge one particular inference, find two histories in the same group for which the answer changes. Try first to vary just one condition. If that change violates the background assumptions, the proposed pair proves nothing about the stated claim. The next step is to see whether several conditions must change together.
 
-### 3.2   Audit the reconstruction too
+### 3.2   How did the analyst choose the variables?
 
-When a counterexample works only after a premise is dropped, direct the criticism to the evidence for that premise or to a reader who dropped it. If the premise is a rule about who *ought* to count, the remaining question concerns its justification. Adding observations alone cannot settle that question.
+Identify what a term names in this setting. Trace how the observation arose, what was retained and what the analyst held fixed. Repeat these questions for any step whose answer could change the conclusion. The detail a model captures depends on the analyst’s ability to recognise variables and causal relations. A reader who drops a premise can manufacture a counterexample. Restoring the premise redirects inquiry to its justification.
 
 <!-- page: Truth and practical value -->
 
@@ -219,7 +219,7 @@ In the *Critique of the Power of Judgment*, Kant distinguishes a demand for agre
 
 Kant himself distinguishes entitlement to presuppose common subjective conditions of judgment from correctly bringing this particular object under those conditions ([AA 5:290](https://www.korpora.org/Kant/aa05/290.html)). A critic still has a question. What would independently establish that a particular judgment satisfied the relevant conditions? Declaring every dissenter disqualified merely because they dissent would protect the classification from examination. This is a warning about applying the standard. It would take a further argument to show that Kant’s standard actually requires such a procedure.
 
-This boundary case also limits my own procedure. A pair of people who respond differently to the same object supplies two histories of response. Unless a further argument links the entitlement to those responses, neither history settles whether the entitlement holds.
+The critic’s choice of target matters here. Two different responses to the same object supply evidence about agreement. A critic who takes agreement as a measure of entitlement owes the reader an argument for that choice.
 
 ### 10.2   The critic has a perspective too
 
@@ -257,7 +257,7 @@ The same discipline constrains the critic. If other evidence independently rules
 
 ## 12   Which distinction is worth recovering?
 
-The request for more context can grow without limit. A finite reconstruction offers a stopping rule. For one observed record *e*, list the pairs of admissible histories that disagree about the target. A candidate observation *j* separates a pair if its value differs across the two histories.
+Once an analyst has proposed a set of histories, a finite test can tell whether the present observations suffice within that set. For one record *e*, list pairs of admissible histories that disagree about the target. Observation *j* separates a pair if its value differs across the histories.
 
 $$ P_e=\{\{u,v\}\subseteq\Omega_e:T(u)\ne T(v)\},\quad D_j=\{\{u,v\}\in P_e:Z_j(u)\ne Z_j(v)\}. \tag{8} $$
 
@@ -271,11 +271,11 @@ $$ \bigcup_{j\in H}D_j=P_e. \tag{9} $$
 
 If the two signals match, the line is zero. If they differ, it is one. Screening either signal by its value in isolation would therefore discard information that becomes decisive in combination.
 
-### 12.1   A stopping rule with a limit
+### 12.1   When to reopen a model
 
-After each deletion, check coverage again. For a group of deletions, test the surviving set as a whole (§15). An inclusion-minimal cover need not be cheapest. If even the full collection misses a pair, repeating those same deterministic measurements cannot resolve it.
+Suppose an analyst treats registration and retrieval as perfect. Within that model, a failed errand settles the question of retention. Enumerating every case will never reveal a reader who missed the instruction. Return to the encounter. What evidence shows that the reader heard it? If registration is in doubt, allow it to vary and repeat the test.
 
-Some credible research ends before exact identification. When all unresolved cases recommend the same action, the decision can already be settled. Where effects are uncertain, a useful study may only change the relative credibility of competing explanations. Neither outcome entails that the original record uniquely determined the answer.
+The goal determines when to stop. If every remaining explanation recommends the same action, a decision can be settled while its cause remains open. A change of purpose, new evidence or a newly recognised cause can reopen the inquiry.
 
 <!-- page: Reproducibility and limits -->
 
@@ -341,7 +341,7 @@ With unequal penalties the teacher chooses zero in the first cell and one in the
 
 Seven is the least total positive integer weight with distinct posteriors both strictly above one half. Each row needs at least three units. At six, both rows must be 1 to 2, so the posteriors coincide.
 
-<!-- page: Counterexamples to the method -->
+<!-- page: The changing role of an observation -->
 
 ## 15   When can a distinction be discarded?
 
@@ -353,23 +353,47 @@ Here the symbol between the letters returns one exactly when the two bits differ
 
 $$ H\ \mathrm{resolves}\ L\quad\Longleftrightarrow\quad L\in H\ \ \mathrm{or}\ \ \{S,X\}\subseteq H. \tag{14} $$
 
-### 15.1   Two ways a screening rule goes wrong
+### 15.1   What does “redundant” mean here?
 
-**Keep only what helps on its own.** Imagine that the direct test is unavailable. Under the uniform prior, observing either *S* or *X* leaves the two lines equally likely. Discarding both on that basis loses a perfect answer. Their separate values are zero and their joint value is one half under unit error loss.
+Without the direct test, observing either *S* or *X* alone leaves both lines equally likely under the uniform prior. Their separate values are zero. Their joint value is one half under unit error loss. A rule that keeps only individually useful observations would discard both.
 
-**Remove everything individually redundant.** Now make all three tests available. Removing the direct test leaves *S* and *X*. Removing either of those instead leaves the direct test. Every single deletion passes. Executing all three deletions leaves no observations at all. Even the simpler case of two identical, perfect copies has this defect.
+With all three tests available, the timetable *S* is dispensable because *L* is accessible directly. Remove *L* instead. The timetable is now essential. For example, the histories 00 and 11 agree on *X* and disagree on the lesson line. Only *S* still tells them apart. The timetable has acquired a different role although its content has stayed the same.
 
-### 15.2   A correction to the procedure
+### 15.2   Reconstructing a mistaken deletion
 
-Test the proposed remainder against the original conflicting pairs. For sequential removal, recompute which observations are dispensable after each change. This guarantees continued identification. It gives no guarantee of the cheapest remainder. If the direct test costs three units and the others cost one each, deleting a cheap test first can leave the more expensive option as the only sufficient one.
+Suppose an analyst marks all three tests “dispensable” against the original record, then deletes all three. Every individual assessment was correct. The counterexample defeats the inference that these separate permissions can be combined. Now apply the modelling method to the analyst’s own judgment. Which variable did the analyst leave out of the claim about which variables could be left out? It was the set of observations still available when the claim was used.
 
-For the historian this raises a concrete question. A second catalogue may add no names yet document which institutions supplied the first. Discarding it because it contributes no new names may erase the very evidence needed to interpret an absence. The binary example establishes a possibility. Whether any particular catalogue plays that role is a question for the archive.
+For a batch, test the proposed remainder as a whole. For a sequence, try each deletion against the current record and accept it only if every conflicting pair remains separated. Of the six possible orders, the two that try *L* first leave *S* and *X*. The other four leave *L*. If *L* costs three units and *S* and *X* cost one each, the same question can be settled for either two or three units.
+
+For the historian a second catalogue may add no names yet document which institutions supplied the first. A decision to discard it depends on whether the inquiry concerns the list of names or how people came to appear on it.
+
+<!-- page: The analyst as an object of inquiry -->
+
+## 15.3   Where did the distinction disappear?
+
+The same question can be directed at a philosophical passage, a reader’s notes or the procedure that produced those notes. Consider two histories *u* and *v* that warrant different answers to a fixed question. Follow them through a sequence of records, starting with the earliest record available for inspection. The analyst chooses this starting point and the level of detail at which to describe each step.
+
+**Proposition 4.** Index the records *E* from 0 to *n*. Suppose that once the two records agree, they agree at the next stage as well. This holds when each stage computes its record solely from the preceding one by the same deterministic rule for both histories. If the final records agree, there is a unique index *j* with
+
+$$ 0\leq j\leq n,\qquad \forall i\in\{0,\ldots,n\},\quad E_i(u)=E_i(v)\ \Longleftrightarrow\ j\leq i. \tag{15} $$
+
+*Proof.* The final stage belongs to the finite set of stages with equal records. Take its least member. The records differ before it by minimality and agree thereafter by the persistence assumption. These two properties determine the index uniquely. □
+
+### 15.4   Two diagnoses, two repairs
+
+![Figure 4. The two histories require different answers. On the left the first record already merges them. On the right the reader’s summary loses a distinction available in the source.](figures/trace.svg)
+
+**A distinction absent at entry.** In Figure 2 a missed instruction and a lost trace both yield a failed errand. Let the first record contain only the outcome and the second copy it. For the question about retention, *j* = 0. The analyst needs evidence about registration and retrieval. The index says nothing about what an earlier witness might have seen.
+
+**A distinction lost in the summary.** In §9 take two independent adults, one meeting the sex qualification and one excluded by it. The initial records are (1, 1) and (1, 0). A summary retaining only independence merges them at *j* = 1. A critic relying on that summary might accuse Kant of overlooking a condition he expressly imposed. Reading the passage again restores the distinction and redirects the criticism to the justification of the exclusion.
+
+**The next inquiry.** Why did the summary omit the condition? It might have been prepared to answer a different question. The first loss identifies a step to investigate. It cannot establish the analyst’s motive. Recovering the instructions or consulting the passage introduces new evidence, so the persistence assumption must be reconsidered. The same inquiry can now be applied to the production of the summary itself.
 
 <!-- page: Proof scope and conclusions -->
 
 ## 16   What the checks establish
 
-The companion file was checked with Lean 4.27.0 and its standard library. The audit covers 59 named theorems, including auxiliary lemmas. It reports only the standard dependencies for propositional extensionality, classical choice and quotient soundness. The proof file contains no admitted steps. A separate index gives the source line and dependencies of every named theorem.
+Lean 4.27.0 checked 65 named results, including auxiliary lemmas, using its standard library. The audit reports only propositional extensionality, classical choice and quotient soundness. The proof file contains no admitted steps. A separate index lists the dependencies of each result.
 
 | Claim | Lean result | Scope |
 |---|---|---|
@@ -377,19 +401,20 @@ The companion file was checked with Lean 4.27.0 and its standard library. The au
 | (3), (11)–(12) | Grouped loss, nonnegative value and common minimiser | Finite menus and tables with exact rational arithmetic |
 | (4)–(5), (10) | Counterexamples, conditional repairs and conflict counts | Binary products, including every number of other gates |
 | (6)–(7), franchise | Competing motives, extra condition and cost threshold | Stipulated binary rules and rational costs with positive total |
-| (13)–(14) and tables | Joint recovery, unsafe deletion, counts and loss switch | Exact examples and every subset of the three classroom tests |
+| (13)–(14) and tables | Joint recovery and changes in redundancy | Every subset of the three classroom tests and exact loss comparisons |
+| (15) | Unique first stage of agreement | A fixed pair, finite sequence and persistent agreement. Two worked cases. |
 
 *Table 5. Tables 1, 3 and 4 give exact worked results. Table 2 contains judgments about texts. The formal checks concern the mathematical reconstructions used to assess them.*
 
-### 16.1   A separate search for counterexamples
+### 16.1   Independent finite checks
 
 Python enumerated 4,845 positive integer mass tables of total weight 4 through 20, each with 36 ordered error-cost pairs from one to six. The 174,420 checks found no discrepancy with Proposition 3. Of the tables, 2,780 showed dependence with zero gross value at equal costs. These are counts of integer encodings, including proportional copies. They have no interpretation as population rates.
 
 ### 16.2   Conclusion
 
-The passages were chosen to contrast different failures of inference, including failures introduced by the critic. They cannot estimate an error rate in Kant. Proof checking does not decide whether a passage has been interpreted correctly or whether a possible history ever occurred.
+The passages illustrate several ways a judgment can lose its warrant. They cannot establish an error rate in Kant. A proof checker can verify what follows once an analyst has specified the histories, observations and question. It cannot determine which causal possibilities the analyst failed to recognise.
 
-We need not decide whether an omission arose from an author’s century or commitments before asking what his evidence establishes. The same discipline applies to the critic. A distinction I can afford to ignore today may become decisive when a second source appears, the cost of a mistake changes or I put the same question to a different person.
+Consider a researcher who delegates reconstruction to an AI system. A condition the system overlooks may be explicit in the passage it received. Before attributing the omission to the author or to the modelling method, trace how the system selected and used the evidence. Restore the condition and revisit the inferences that depended on its absence. The act of building a model is itself a process we can model.
 
 <!-- page: Primary texts -->
 

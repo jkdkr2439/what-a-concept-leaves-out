@@ -90,6 +90,79 @@ theorem deterministic_reuse (r : W → E) (t : W → T) (f : E → Z) (u v : W)
   rw [h u,h v,he]
 end Identification
 
+namespace Trace
+/- Equation (15). A record at one stage may have a different type from the next.
+   The hypothesis concerns only the chosen pair and only the inspected prefix. -/
+variable {W : Type} {Z : Nat → Type} (r : (i : Nat) → W → Z i) (u v : W)
+
+def persists (n : Nat) : Prop :=
+  ∀ i, i < n → r i u = r i v → r (i+1) u = r (i+1) v
+
+def onset (n j : Nat) : Prop :=
+  j ≤ n ∧ ∀ i, i ≤ n → (r i u = r i v ↔ j ≤ i)
+
+theorem recoding (n : Nat) (f : (i : Nat) → Z i → Z (i+1))
+    (h : ∀ i, i < n → ∀ w, r (i+1) w = f i (r i w)) :
+    persists r u v n := by
+  intro i hi eq
+  rw [h i hi u, h i hi v, eq]
+
+theorem merge_onset (n : Nat) (h : persists r u v n) (last : r n u = r n v) :
+    ∃ j, onset r u v n j := by
+  induction n with
+  | zero =>
+    refine ⟨0, Nat.le_refl _, ?_⟩
+    intro i hi
+    have : i = 0 := by omega
+    subst i
+    exact iff_of_true last (Nat.le_refl _)
+  | succ n ih =>
+    by_cases prev : r n u = r n v
+    · obtain ⟨j,hj,cut⟩ := ih (fun i hi => h i (by omega)) prev
+      refine ⟨j, by omega, ?_⟩
+      intro i hi
+      by_cases older : i ≤ n
+      · exact cut i older
+      · have : i = n+1 := by omega
+        subst i
+        exact iff_of_true last (by omega)
+    · have earlier : ∀ i, i ≤ n → r i u ≠ r i v := by
+        intro i hi eq
+        apply prev
+        have up : ∀ k, i ≤ k → k ≤ n → r k u = r k v := by
+          intro k
+          induction k with
+          | zero =>
+            intro hk _
+            have : i = 0 := by omega
+            subst i
+            exact eq
+          | succ k step =>
+            intro hk hn
+            by_cases isStart : i = k+1
+            · subst i
+              exact eq
+            · exact h k (by omega) (step (by omega) (by omega))
+        exact up n hi (Nat.le_refl _)
+      refine ⟨n+1, Nat.le_refl _, ?_⟩
+      intro i hi
+      by_cases older : i ≤ n
+      · exact iff_of_false (earlier i older) (by omega)
+      · have : i = n+1 := by omega
+        subst i
+        exact iff_of_true last (Nat.le_refl _)
+
+theorem unique_onset (n : Nat) (h : persists r u v n) (last : r n u = r n v) :
+    ∃ j, onset r u v n j ∧ ∀ k, onset r u v n k → k = j := by
+  obtain ⟨j,hj,cut⟩ := merge_onset r u v n h last
+  refine ⟨j, ⟨hj,cut⟩, ?_⟩
+  rintro k ⟨hk,other⟩
+  exact Nat.le_antisymm
+    ((other j hj).mp ((cut j hj).mpr (Nat.le_refl _)))
+    ((cut k hk).mp ((other k hk).mpr (Nat.le_refl _)))
+
+end Trace
+
 section Decision
 variable {A B W : Type}
 
@@ -371,6 +444,13 @@ theorem parallel_deletion_fails :
   · rw [subsets]
     simp
 
+/-- The status of the schedule changes when the direct test has been removed. -/
+theorem schedule_changes_role :
+    enough (fun j => j ≠ .schedule) ∧ enough (fun j => j ≠ .line) ∧
+    ¬enough (fun j => j ≠ .line ∧ j ≠ .schedule) := by
+  simp only [subsets]
+  decide
+
 def skew (w : World) : Rat :=
   match w with
   | (_,false) => 1/7
@@ -405,6 +485,16 @@ theorem recall_counterexample :
 
 theorem recall_repaired (r : Bool) : memory true r true = r := by
   cases r <;> rfl
+
+/-- The failed response alone already merges the two cases at stage zero. -/
+theorem failure_at_entry :
+    let u := (false,true,true)
+    let v := (true,false,true)
+    let report := fun w : Bool × Bool × Bool => memory w.1 w.2.1 w.2.2
+    u.2.1 ≠ v.2.1 ∧ Trace.onset (Z := fun _ => Bool) (fun _ => report) u v 1 0 := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro i _
+  exact iff_of_true rfl (Nat.zero_le i)
 
 theorem opportunity_closed (c w j p k : Bool) : visible c false w j p k = false := by
   cases c <;> rfl
@@ -566,6 +656,29 @@ theorem third_motive : extended false false true ∧ ¬speech false false := by
 theorem franchise (i x : Bool) :
     (bit i * bit x ≠ bit i) ↔ (i = true ∧ x = false) := by
   cases i <;> cases x <;> simp [bit]
+
+def summaryType : Nat → Type
+  | 0 => Bool × Bool
+  | _ + 1 => Bool
+
+def summary : (i : Nat) → Bool × Bool → summaryType i
+  | 0, w => w
+  | _ + 1, w => w.1
+
+/-- A reader projects (independence, qualification) to independence alone. -/
+theorem loss_in_summary :
+    let u := (true,true)
+    let v := (true,false)
+    (u.1 && u.2) ≠ (v.1 && v.2) ∧
+      Trace.onset summary u v 1 1 := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro i hi
+  have cases_i : i = 0 ∨ i = 1 := by omega
+  rcases cases_i with h | h <;> subst i
+  · change (true,true) = (true,false) ↔ 1 ≤ (0 : Nat)
+    decide
+  · change true = true ↔ 1 ≤ (1 : Nat)
+    decide
 def net (b c a : Rat) : Rat := b - a*c
 theorem threshold (b c a : Rat) (hc : 0 < c) :
     0 < net b c a ↔ a < b/c := by
@@ -637,6 +750,9 @@ end Perspective
 #print axioms Perspective.sufficient_superset
 #print axioms Perspective.delete_criterion
 #print axioms Perspective.deterministic_reuse
+#print axioms Perspective.Trace.recoding
+#print axioms Perspective.Trace.merge_onset
+#print axioms Perspective.Trace.unique_onset
 #print axioms Perspective.best_attained
 #print axioms Perspective.best_le
 #print axioms Perspective.total_le
@@ -655,10 +771,12 @@ end Perspective
 #print axioms Perspective.Classroom.recover
 #print axioms Perspective.Classroom.subsets
 #print axioms Perspective.Classroom.parallel_deletion_fails
+#print axioms Perspective.Classroom.schedule_changes_role
 #print axioms Perspective.Classroom.dependent_zero_gain
 #print axioms Perspective.Classroom.loss_switch
 #print axioms Perspective.Gates.recall_counterexample
 #print axioms Perspective.Gates.recall_repaired
+#print axioms Perspective.Gates.failure_at_entry
 #print axioms Perspective.Gates.opportunity_closed
 #print axioms Perspective.Gates.selective_records
 #print axioms Perspective.Gates.other_gates
@@ -681,6 +799,7 @@ end Perspective
 #print axioms Perspective.Political.disinterest
 #print axioms Perspective.Political.third_motive
 #print axioms Perspective.Political.franchise
+#print axioms Perspective.Political.loss_in_summary
 #print axioms Perspective.Political.threshold
 #print axioms Perspective.Political.break_even
 #print axioms Perspective.Political.example_costs

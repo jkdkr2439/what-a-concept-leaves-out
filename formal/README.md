@@ -20,10 +20,18 @@ All names below are relative to the namespace `Perspective`. Helper lemmas are l
 | (8)–(9) | separation, sufficient_superset, delete_criterion, deterministic_reuse | Any conflicting pair must have a surviving separator. Quantifying over ordered pairs is equivalent here because disagreement and separation are symmetric. |
 | (10), Table 3 | Gates.vector_membership, Gates.vectors_nodup, Gates.pair_membership, Gates.pair_nodup, Gates.pair_count, Gates.table_three | For n other gates, all binary vectors occur once. Each conflict has a unique orientation from target zero to one. The length is 2^n times (2^n minus one). |
 | Table 4 | Classroom.dependent_zero_gain, Classroom.loss_switch, Checks.mass_seven | The changed probabilities, both loss tables and the lower bound on total positive integer weight under strict same-side preference for class one and different odds. |
-| (13)–(14) | Classroom.recover, Classroom.subsets, Classroom.parallel_deletion_fails, Checks.redundant_copies | All subsets are characterised. Single-deletion tests do not certify a batch deletion. |
+| (13)–(14) | Classroom.recover, Classroom.subsets, Classroom.parallel_deletion_fails, Classroom.schedule_changes_role, Checks.redundant_copies | All subsets are characterised. The timetable becomes essential after removal of the direct test. Single-deletion tests do not certify a batch deletion. |
+| (15) | Trace.recoding, Trace.merge_onset, Trace.unique_onset | Deterministic recoding preserves equality. For a fixed pair agreeing at the end of a finite sequence, persistent agreement gives exactly one first index of agreement. The output type can vary by stage. |
+| Figure 4 | Gates.failure_at_entry, Political.loss_in_summary | The two memory cases differ in retention but agree at the first record. Two eligibility cases differ initially and agree after the summary. |
+
+## Reading a trace
+
+The index in (15) is relative to the first record the analyst chose to inspect. Zero means that a distinction is already missing there. A positive index identifies the transition that merged the two histories. The theorem also covers a one-record sequence. It requires persistence only for the specified pair. If fresh evidence separates the histories again, the result need not apply across that step.
+
+The two worked proofs establish that the target differs as well as checking the onset index. In the eligibility example the first record is a pair of bits and the summary retains only its first bit. The [six deletion traces](../output/checks/deletion_traces.csv) are Python enumerations. Lean checks the underlying subset criterion and the change in the timetable’s role.
 
 ## What remains outside the formalization
 
-The fixed decision set and finite, deterministic signals matter. A signal changing available actions, imposing costs or forcing a response is a different model. All rational values are exact. The paper's conditional historical examples remain interpretations. No theorem asserts anything about the real frequency of a state, the actual motives of a human being, or which political criteria should be justified.
+The proofs take the analyst’s variables, possible histories and record maps as inputs. They cannot establish that all relevant causes were recognised, or infer why a reader omitted a condition. The decision results use a fixed action set, finite deterministic signals and exact rational values. The paper's conditional historical examples remain interpretations. No theorem asserts anything about the real frequency of a state, the actual motives of a human being, or which political criteria should be justified.
 
 The search in [counterexamples.py](../counterexamples.py) enumerates labelled positive integer tables. It does not deduplicate rescaled copies. Python checks the enumeration totals independently. The Lean file proves the two-action criterion, its general finite-menu counterpart and the selected exact examples. It does not certify the Python interpreter or the PDF layout.

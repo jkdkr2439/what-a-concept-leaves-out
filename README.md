@@ -4,13 +4,21 @@
 
 Kevin T.N · Epistemologist, Viet Nam
 
-[Read the paper (PDF, 18 pages)](output/pdf/What-a-Concept-Leaves-Out.pdf) · [Manuscript](manuscript.md) · [Lean proofs](formal/Kant.lean) · [Passage index](passages.csv)
+[Read the paper (PDF, 19 pages)](output/pdf/What-a-Concept-Leaves-Out.pdf) · [Manuscript](manuscript.md) · [Lean proofs](formal/Kant.lean) · [Passage index](passages.csv)
 
 A reader forgets an errand. Did she lose a memory, miss the instruction, or fail to recall it when she needed it? Kant’s own distinctions suggest ways to tell these cases apart.
 
-This paper examines what an observer can infer from a limited record and how the value of that record changes with the decision at hand. It follows selected arguments about memory, achievement, public sympathy, citizenship, war and taste. It also tests its own method. Three observations can each be dispensable on their own while removing them all destroys the ability to answer the question.
+This paper examines what an observer can infer from a limited record and how its value changes with the decision at hand. It follows selected arguments about memory, achievement, public sympathy, citizenship, war and taste.
 
-**Scope.** Lean 4.27.0 checked 59 named results, including supporting lemmas. A separate Python search compared 174,420 combinations of integer weights and error costs. These are constructed cases. The proofs test the mathematical implications of explicit assumptions. Historical and philosophical judgments remain open to examination against the cited texts.
+## How the analyst enters the picture
+
+Building a model requires choices about what a term means, what produced an observation, which conditions to hold fixed and which alternatives to consider. The analyst’s ability to recognise relevant variables and causal relations determines how much the resulting model can represent. Those choices can themselves be reconstructed and checked.
+
+A failed errand can conceal whether a reader noticed the instruction in the first place. An account of citizenship can omit a qualification that Kant explicitly supplied. In the first case we may need a new observation. In the second we can recover the missing distinction by returning to the text. [Figure 4](figures/trace.svg) traces these two cases.
+
+**Scope of the correction.** Section 15 gives a counterexample to one shortcut. Testing every deletion separately against the original record does not license deleting all those observations together. Reapplying the same questions to the analyst’s own choices reveals where the shortcut fails. The formal results concern specified models and inferences. Whether the analyst chose adequate variables, causal relations and histories remains a separate question.
+
+Lean 4.27.0 checked 65 named results, including supporting lemmas. A separate Python search compared 174,420 combinations of integer weights and error costs. All numerical examples are constructed. Historical and philosophical judgments remain open to examination against the cited texts.
 
 ## Finding a claim
 
@@ -24,17 +32,20 @@ This paper examines what an observer can infer from a limited record and how the
 | 9 | Independent livelihood, further eligibility conditions, burden shares | [Voting comparison](output/checks/eligibility.csv) and [cost sensitivity](output/checks/burdens.csv) |
 | 10–11 | Standards and scope of a criticism | Comparison table on page 11 |
 | 12–13 | Pair separation and finite checks | [Pairs](output/checks/pairs.csv) and [counts](output/checks/checks.json) |
-| 14–16 | Counterexamples and verification scope | [Loss switch](output/checks/loss_switch.csv), [search results](output/checks/stress.json) and [proof map](formal/README.md) |
+| 14 | Beliefs and decisions | [Loss switch](output/checks/loss_switch.csv) and [search results](output/checks/stress.json) |
+| 15–15.2 | Conditional redundancy and six orders of removal | [Step-by-step records](output/checks/deletion_traces.csv) |
+| 15.3–16 | First loss of a distinction and scope of verification | [Two traces](figures/trace.svg) and [proof map](formal/README.md) |
 
 In the pairs CSV, history labels use two binary digits in the order S then L. Preserve leading zeroes when importing into a spreadsheet. Fractions in the decision table are exact. Symbol letters belong to their local model.
 
-## Proofs and counterexamples
+## What the proofs establish
 
 See [the verification guide](formal/README.md) for a claim-by-claim map to the [Lean source](formal/Kant.lean). The [dependency log](output/checks/lean.log), [theorem index](output/checks/theorems.csv) and [machine-readable audit](output/checks/lean.json) accompany the PDF. Python results include the [loss comparison](output/checks/loss_switch.csv) and [search summary](output/checks/stress.json).
 
 - Section 13 specifies which histories must be admitted for the product-model objection. A guarantee of opportunity changes the conclusion.
 - Section 14 proves the common-minimiser criterion and gives an exact counterexample to equating a change in belief with a gain from information.
-- Section 15 corrects a possible misuse of the removal rule. Every single deletion can work while their joint deletion fails.
+- Sections 15.1–15.2 show how removing one observation can make another indispensable. Python checks each step in all six orders against the remaining record. Two end with the timetable and difference tests, four with the direct test alone.
+- Sections 15.3–15.4 locate the first stage at which two histories merge if they agree at the end and agreement persists. The histories, starting point and record sequence are supplied by the analyst. New evidence may break persistence.
 - Section 16 distinguishes the theorem statements, finite enumeration and historical interpretation.
 
 ## Reproduce
@@ -47,7 +58,7 @@ python verify_lean.py
 
 The executable can be set with LEAN_EXE. The file imports only Std. The audit indexes every named theorem and fails if any dependency is outside the stated standard set. The distributed results are already computed. Rechecking is optional.
 
-The table data are included. Running `python check_models.py` needs only Python 3. The program enumerates the possible assignments in the finite examples and checks equalities with rational arithmetic. It cannot establish whether a psychological cause is real or a historical interpretation is correct. Run `python counterexamples.py` for the stress search. Both programs use only the Python standard library. The independent Lean proofs cover all three propositions under the assumptions given in the paper.
+The table data are included. Running `python check_models.py` needs only Python 3. The program enumerates the possible assignments in the finite examples and checks equalities with rational arithmetic. It cannot establish whether a psychological cause is real or a historical interpretation is correct. Run `python counterexamples.py` for the stress search and the six deletion traces. Both programs use only the Python standard library. The independent Lean proofs cover all four propositions under the assumptions given in the paper.
 
 To rebuild the article run `python build.py` with Python 3.12 and the packages listed in requirements.txt. The layout uses Constantia and Calibri from the system font directory. FONT_DIR may specify a licensed directory with the same font files. STIX maths fonts are supplied by Matplotlib. The project distributes no stand-alone fonts. Paragraphs are separated by blank lines. Keep the page comments, one line per displayed formula and the figure identifiers in the Markdown. The builder redraws the vector figures and writes the PDF.
 

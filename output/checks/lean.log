@@ -6,6 +6,9 @@ lean -DwarningAsError=true Kant.lean
 'Perspective.sufficient_superset' does not depend on any axioms
 'Perspective.delete_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.deterministic_reuse' does not depend on any axioms
+'Perspective.Trace.recoding' does not depend on any axioms
+'Perspective.Trace.merge_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perspective.Trace.unique_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.best_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.best_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,10 +27,12 @@ lean -DwarningAsError=true Kant.lean
 'Perspective.Classroom.recover' does not depend on any axioms
 'Perspective.Classroom.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Classroom.parallel_deletion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perspective.Classroom.schedule_changes_role' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Classroom.dependent_zero_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Classroom.loss_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Gates.recall_counterexample' does not depend on any axioms
 'Perspective.Gates.recall_repaired' does not depend on any axioms
+'Perspective.Gates.failure_at_entry' does not depend on any axioms
 'Perspective.Gates.opportunity_closed' does not depend on any axioms
 'Perspective.Gates.selective_records' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Gates.other_gates' depends on axioms: [propext]
@@ -50,6 +55,7 @@ lean -DwarningAsError=true Kant.lean
 'Perspective.Political.disinterest' depends on axioms: [propext]
 'Perspective.Political.third_motive' depends on axioms: [propext]
 'Perspective.Political.franchise' depends on axioms: [propext]
+'Perspective.Political.loss_in_summary' depends on axioms: [propext, Quot.sound]
 'Perspective.Political.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Political.break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perspective.Political.example_costs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -90,8 +90,39 @@ def drawfig(c,key,x,y):
                 if f(a)!=f(b): strong(c,xx,yy,3.4,ACC,ACC)
                 else:line(c,xx-4,yy,xx+4,yy,.82,LIGHT)
         txt(c,W/2,2,"A filled dot marks an observation that distinguishes the two histories.","SansI",9.3,"center",MUTE)
+    elif key=="trace":
+        # Each panel follows one conflicting pair, left to right.
+        mid=W/2
+        line(c,mid,1,mid,87,.55,LIGHT)
+        for left,label,entry,exit_label,stage in [
+            (0,"Failed errand",("0","0"),"0","j = 0"),
+            (mid+12,"Eligibility summary",("(1, 1)","(1, 0)"),"1","j = 1")]:
+            panel=mid-24
+            txt(c,left+panel/2+6,80,label,"BookB",10.6,"center")
+            a,b,d=left+26,left+101,left+184
+            for xx,s in [(a,"History"),(b,"First record"),(d,"Summary")]:
+                txt(c,xx,63,s,"Sans",9.25,"center",MUTE)
+            for name,yy in [("u",47),("v",8)]:
+                txt(c,a-8,yy-3,name,"BookI",10,"right")
+                strong(c,a,yy,2.3)
+            ym=27.5
+            if entry[0]==entry[1]:
+                for yy in [47,8]:
+                    line(c,a+3,yy,b-2,ym,.75,MUTE)
+                strong(c,b,ym,3,ACC,ACC)
+                txt(c,b,ym+7,entry[0],"SansB",10,"center")
+                txt(c,b,ym-15,stage,"BookI",9.3,"center",ACC)
+                arrow(c,b+5,ym,d-5,ym,MUTE)
+            else:
+                for k,yy in enumerate([47,8]):
+                    arrow(c,a+4,yy,b-18,yy,MUTE)
+                    txt(c,b,yy-3,entry[k],"SansB",10,"center")
+                    line(c,b+18,yy,d-2,ym,.75,MUTE)
+                txt(c,d,ym-15,stage,"BookI",9.3,"center",ACC)
+            strong(c,d,ym,3,ACC,ACC)
+            txt(c,d,ym+7,exit_label,"SansB",10,"center")
     c.restoreState()
-FH={"perspective":112,"memory":109,"pairs":119}
+FH={"perspective":112,"memory":109,"pairs":119,"trace":90}
 math_parser=MathTextParser("path")
 @cache
 def parse_eq(e):
@@ -121,14 +152,14 @@ def para(s,font,pt,leading,justify=False,col=BLACK):
     return Paragraph(inline(s),ParagraphStyle("text",fontName=font,fontSize=pt,leading=leading,textColor=C(col),alignment=TA_JUSTIFY if justify else TA_LEFT,splitLongWords=False,spaceShrinkage=.08,allowWidows=1))
 def table(c,body,n,top):
     t=[i.strip('|').split('|') for i in body.splitlines() if '---' not in i]
-    widths=({4:[.46,.18,.18,.18],11:[.225,.343,.432],13:[.233,.1,.119,.286,.262],14:[.34,.185,.25,.225],16:[.231,.322,.447]})[n]
+    widths=({4:[.46,.18,.18,.18],11:[.225,.343,.432],13:[.233,.1,.119,.286,.262],14:[.34,.185,.25,.225],17:[.231,.322,.447]})[n]
     widths=[z*W for z in widths]
     h=0
     if c:line(c,M,top,W+M,top,.93)
     for r,row in enumerate(t):
         pp=[]
         for j,s in enumerate(row):
-            p=para(s.strip(),"SansB" if (not r or (n in (11,16) and not j)) else "Sans",9.85 if n!=11 else 10.15,12.6)
+            p=para(s.strip(),"SansB" if (not r or (n in (11,17) and not j)) else "Sans",9.85 if n!=11 else 10.15,12.6)
             wh=p.wrap(widths[j]-12,500)
             pp.append((p,wh[1]))
         rh=max(y for p,y in pp)+(11 if n==11 else 10)
@@ -195,7 +226,7 @@ def compose(c,n,parts,pt=11.35,lead=15.5,gap=8.5):
             elif abstract:
                 x=M+18
                 p=para(s,"Book",10.65,14.5,True)
-            else:p=para(s,"Book",pt,lead,n<17)
+            else:p=para(s,"Book",pt,lead,n<18)
             hh=p.wrap(PW-2*x,1000)[1]
             if c:p.drawOn(c,x,top-hh)
             top-=hh+gap
